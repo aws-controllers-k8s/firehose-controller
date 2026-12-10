@@ -1528,10 +1528,10 @@ type SplunkDestinationConfiguration struct {
 	BufferingHints *SplunkBufferingHints `json:"bufferingHints,omitempty"`
 	// Describes the Amazon CloudWatch logging options for your Firehose stream.
 	CloudWatchLoggingOptions          *CloudWatchLoggingOptions `json:"cloudWatchLoggingOptions,omitempty"`
-	HECAcknowledgmentTimeoutInSeconds *int64                    `json:"hECAcknowledgmentTimeoutInSeconds,omitempty"`
-	HECEndpoint                       *string                   `json:"hECEndpoint,omitempty"`
-	HECEndpointType                   *string                   `json:"hECEndpointType,omitempty"`
-	HECToken                          *string                   `json:"hECToken,omitempty"`
+	HECAcknowledgmentTimeoutInSeconds *int64                    `json:"hecAcknowledgmentTimeoutInSeconds,omitempty"`
+	HECEndpoint                       *string                   `json:"hecEndpoint,omitempty"`
+	HECEndpointType                   *string                   `json:"hecEndpointType,omitempty"`
+	HECToken                          *string                   `json:"hecToken,omitempty"`
 	// Describes a data processing configuration.
 	ProcessingConfiguration *ProcessingConfiguration `json:"processingConfiguration,omitempty"`
 	// Configures retry behavior in case Firehose is unable to deliver documents
@@ -1551,10 +1551,10 @@ type SplunkDestinationDescription struct {
 	BufferingHints *SplunkBufferingHints `json:"bufferingHints,omitempty"`
 	// Describes the Amazon CloudWatch logging options for your Firehose stream.
 	CloudWatchLoggingOptions          *CloudWatchLoggingOptions `json:"cloudWatchLoggingOptions,omitempty"`
-	HECAcknowledgmentTimeoutInSeconds *int64                    `json:"hECAcknowledgmentTimeoutInSeconds,omitempty"`
-	HECEndpoint                       *string                   `json:"hECEndpoint,omitempty"`
-	HECEndpointType                   *string                   `json:"hECEndpointType,omitempty"`
-	HECToken                          *string                   `json:"hECToken,omitempty"`
+	HECAcknowledgmentTimeoutInSeconds *int64                    `json:"hecAcknowledgmentTimeoutInSeconds,omitempty"`
+	HECEndpoint                       *string                   `json:"hecEndpoint,omitempty"`
+	HECEndpointType                   *string                   `json:"hecEndpointType,omitempty"`
+	HECToken                          *string                   `json:"hecToken,omitempty"`
 	// Describes a data processing configuration.
 	ProcessingConfiguration *ProcessingConfiguration `json:"processingConfiguration,omitempty"`
 	// Configures retry behavior in case Firehose is unable to deliver documents
@@ -1574,10 +1574,10 @@ type SplunkDestinationUpdate struct {
 	BufferingHints *SplunkBufferingHints `json:"bufferingHints,omitempty"`
 	// Describes the Amazon CloudWatch logging options for your Firehose stream.
 	CloudWatchLoggingOptions          *CloudWatchLoggingOptions `json:"cloudWatchLoggingOptions,omitempty"`
-	HECAcknowledgmentTimeoutInSeconds *int64                    `json:"hECAcknowledgmentTimeoutInSeconds,omitempty"`
-	HECEndpoint                       *string                   `json:"hECEndpoint,omitempty"`
-	HECEndpointType                   *string                   `json:"hECEndpointType,omitempty"`
-	HECToken                          *string                   `json:"hECToken,omitempty"`
+	HECAcknowledgmentTimeoutInSeconds *int64                    `json:"hecAcknowledgmentTimeoutInSeconds,omitempty"`
+	HECEndpoint                       *string                   `json:"hecEndpoint,omitempty"`
+	HECEndpointType                   *string                   `json:"hecEndpointType,omitempty"`
+	HECToken                          *string                   `json:"hecToken,omitempty"`
 	// Describes a data processing configuration.
 	ProcessingConfiguration *ProcessingConfiguration `json:"processingConfiguration,omitempty"`
 	// Configures retry behavior in case Firehose is unable to deliver documents
