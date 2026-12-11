@@ -1,9 +1,9 @@
 ack_generate_info:
-  build_date: "2026-11-10T18:49:32Z"
-  build_hash: 4eb048cb2336ffc350361a62ff191de1a89402e7
-  go_version: go1.27.3
-  version: v0.68.0
-api_directory_checksum: 0fa309a2764cf3d76496fcf61aaae1c0a5c65298
+  build_date: "2026-12-10T22:01:30Z"
+  build_hash: 8644d6307b5fa0c581adf6fd8f27369e094d6217
+  go_version: go1.27.4
+  version: v0.69.0
+api_directory_checksum: 55d6eb37f1b5422fb192f045f8eed403ccdf9616
 api_version: v1alpha1
 aws_sdk_go_version: v1.39.0
 generator_config_info:
