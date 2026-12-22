@@ -859,12 +859,12 @@ func (rm *resourceManager) newCreateRequestPayload(
 			f5.CloudWatchLoggingOptions = f5f1
 		}
 		if r.ko.Spec.SplunkDestinationConfiguration.HECAcknowledgmentTimeoutInSeconds != nil {
-			hECAcknowledgmentTimeoutInSecondsCopy0 := *r.ko.Spec.SplunkDestinationConfiguration.HECAcknowledgmentTimeoutInSeconds
-			if hECAcknowledgmentTimeoutInSecondsCopy0 > math.MaxInt32 || hECAcknowledgmentTimeoutInSecondsCopy0 < math.MinInt32 {
+			hecAcknowledgmentTimeoutInSecondsCopy0 := *r.ko.Spec.SplunkDestinationConfiguration.HECAcknowledgmentTimeoutInSeconds
+			if hecAcknowledgmentTimeoutInSecondsCopy0 > math.MaxInt32 || hecAcknowledgmentTimeoutInSecondsCopy0 < math.MinInt32 {
 				return nil, fmt.Errorf("error: field HECAcknowledgmentTimeoutInSeconds is of type int32")
 			}
-			hECAcknowledgmentTimeoutInSecondsCopy := int32(hECAcknowledgmentTimeoutInSecondsCopy0)
-			f5.HECAcknowledgmentTimeoutInSeconds = &hECAcknowledgmentTimeoutInSecondsCopy
+			hecAcknowledgmentTimeoutInSecondsCopy := int32(hecAcknowledgmentTimeoutInSecondsCopy0)
+			f5.HECAcknowledgmentTimeoutInSeconds = &hecAcknowledgmentTimeoutInSecondsCopy
 		}
 		if r.ko.Spec.SplunkDestinationConfiguration.HECEndpoint != nil {
 			f5.HECEndpoint = r.ko.Spec.SplunkDestinationConfiguration.HECEndpoint
@@ -1699,12 +1699,12 @@ func (rm *resourceManager) newUpdateRequestPayload(
 			f12.CloudWatchLoggingOptions = f12f1
 		}
 		if r.ko.Spec.SplunkDestinationConfiguration.HECAcknowledgmentTimeoutInSeconds != nil {
-			hECAcknowledgmentTimeoutInSecondsCopy0 := *r.ko.Spec.SplunkDestinationConfiguration.HECAcknowledgmentTimeoutInSeconds
-			if hECAcknowledgmentTimeoutInSecondsCopy0 > math.MaxInt32 || hECAcknowledgmentTimeoutInSecondsCopy0 < math.MinInt32 {
+			hecAcknowledgmentTimeoutInSecondsCopy0 := *r.ko.Spec.SplunkDestinationConfiguration.HECAcknowledgmentTimeoutInSeconds
+			if hecAcknowledgmentTimeoutInSecondsCopy0 > math.MaxInt32 || hecAcknowledgmentTimeoutInSecondsCopy0 < math.MinInt32 {
 				return nil, fmt.Errorf("error: field HECAcknowledgmentTimeoutInSeconds is of type int32")
 			}
-			hECAcknowledgmentTimeoutInSecondsCopy := int32(hECAcknowledgmentTimeoutInSecondsCopy0)
-			f12.HECAcknowledgmentTimeoutInSeconds = &hECAcknowledgmentTimeoutInSecondsCopy
+			hecAcknowledgmentTimeoutInSecondsCopy := int32(hecAcknowledgmentTimeoutInSecondsCopy0)
+			f12.HECAcknowledgmentTimeoutInSeconds = &hecAcknowledgmentTimeoutInSecondsCopy
 		}
 		if r.ko.Spec.SplunkDestinationConfiguration.HECEndpoint != nil {
 			f12.HECEndpoint = r.ko.Spec.SplunkDestinationConfiguration.HECEndpoint

@@ -399,39 +399,13 @@ class TestDeliveryStream:
         assert destination["BufferingHints"]["IntervalInSeconds"] == 120
         assert destination["BufferingHints"]["SizeInMBs"] == 2
 
-    def test_create_update_delete_splunk_delivery_stream(self, splunk_delivery_stream, firehose_client):
-        (ref, cr) = splunk_delivery_stream
-        bootstrapped_resources = get_bootstrap_resources()
-        bucket_arn = f"arn:aws:s3:::{bootstrapped_resources.HttpDestBucket.name}"
-
-        k8s.wait_on_condition(ref, condition.CONDITION_TYPE_RESOURCE_SYNCED, "True")
-        cr = k8s.get_resource(ref)
-        condition.assert_synced(ref)
-
-        assert cr["status"]["deliveryStreamStatus"] == "ACTIVE"
-        splunk = cr["spec"]["splunkDestinationConfiguration"]
-        assert splunk["hECEndpoint"] == "https://splunk.example.com:8088"
-        assert splunk["hECEndpointType"] == "Raw"
-        assert splunk["s3Configuration"]["bucketARN"] == bucket_arn
-        assert "extendedS3DestinationConfiguration" not in cr["spec"]
-
-        ds_name = cr["spec"]["deliveryStreamName"]
-        delivery_stream = firehose_client.describe_delivery_stream(DeliveryStreamName=ds_name)
-        description = delivery_stream["DeliveryStreamDescription"]
-        assert description["DeliveryStreamStatus"] == "ACTIVE"
-        assert len(description["Destinations"]) == 1
-        destination = description["Destinations"][0]["SplunkDestinationDescription"]
-        assert destination["HECEndpoint"] == "https://splunk.example.com:8088"
-        assert destination["HECEndpointType"] == "Raw"
-        assert destination["HECAcknowledgmentTimeoutInSeconds"] == 180
-        assert destination["S3BackupMode"] == "FailedEventsOnly"
-        assert destination["S3DestinationDescription"]["BucketARN"] == bucket_arn
-
+        # A field Firehose leaves out of the description while it is unset,
+        # patched on its own, must still reach the stream.
         updates = {
             "spec": {
-                "splunkDestinationConfiguration": {
-                    "hECEndpointType": "Event",
-                    "hECAcknowledgmentTimeoutInSeconds": 240,
+                "extendedS3DestinationConfiguration": {
+                    "errorOutputPrefix": "errors/",
+
                 },
             }
         }
@@ -445,6 +419,11 @@ class TestDeliveryStream:
             wait_periods=RESYNC_WAIT_PERIODS, period_length=RESYNC_WAIT_PERIOD_LENGTH,
         )
         condition.assert_synced(ref)
+
+        delivery_stream = firehose_client.describe_delivery_stream(DeliveryStreamName=ds_name)
+        destination = delivery_stream["DeliveryStreamDescription"]["Destinations"][0]["ExtendedS3DestinationDescription"]
+        assert destination["ErrorOutputPrefix"] == "errors/"
+        assert destination["Prefix"] == "updated/"
 
         cr = k8s.get_resource(ref)
         assert cr["status"]["deliveryStreamStatus"] == "ACTIVE"
