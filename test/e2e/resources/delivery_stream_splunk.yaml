@@ -7,13 +7,13 @@ spec:
   deliveryStreamName: $DELIVERY_STREAM_NAME
   deliveryStreamType: $DELIVERY_STREAM_TYPE
   splunkDestinationConfiguration:
-    hECEndpoint: $HEC_ENDPOINT
-    hECEndpointType: Raw
-    hECToken:
+    hecEndpoint: $HEC_ENDPOINT
+    hecEndpointType: Raw
+    hecToken:
       namespace: default
       name: $HEC_TOKEN_SECRET_NAME
       key: $HEC_TOKEN_SECRET_KEY
-    hECAcknowledgmentTimeoutInSeconds: 180
+    hecAcknowledgmentTimeoutInSeconds: 180
     retryOptions:
       durationInSeconds: 300
     s3BackupMode: FailedEventsOnly

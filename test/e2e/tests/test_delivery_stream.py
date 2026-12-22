@@ -405,7 +405,6 @@ class TestDeliveryStream:
             "spec": {
                 "extendedS3DestinationConfiguration": {
                     "errorOutputPrefix": "errors/",
-
                 },
             }
         }
@@ -425,9 +424,56 @@ class TestDeliveryStream:
         assert destination["ErrorOutputPrefix"] == "errors/"
         assert destination["Prefix"] == "updated/"
 
+    def test_create_update_delete_splunk_delivery_stream(self, splunk_delivery_stream, firehose_client):
+        (ref, cr) = splunk_delivery_stream
+        bootstrapped_resources = get_bootstrap_resources()
+        bucket_arn = f"arn:aws:s3:::{bootstrapped_resources.HttpDestBucket.name}"
+
+        k8s.wait_on_condition(ref, condition.CONDITION_TYPE_RESOURCE_SYNCED, "True")
+        cr = k8s.get_resource(ref)
+        condition.assert_synced(ref)
+
+        assert cr["status"]["deliveryStreamStatus"] == "ACTIVE"
+        splunk = cr["spec"]["splunkDestinationConfiguration"]
+        assert splunk["hecEndpoint"] == "https://splunk.example.com:8088"
+        assert splunk["hecEndpointType"] == "Raw"
+        assert splunk["s3Configuration"]["bucketARN"] == bucket_arn
+        assert "extendedS3DestinationConfiguration" not in cr["spec"]
+
+        ds_name = cr["spec"]["deliveryStreamName"]
+        delivery_stream = firehose_client.describe_delivery_stream(DeliveryStreamName=ds_name)
+        description = delivery_stream["DeliveryStreamDescription"]
+        assert description["DeliveryStreamStatus"] == "ACTIVE"
+        assert len(description["Destinations"]) == 1
+        destination = description["Destinations"][0]["SplunkDestinationDescription"]
+        assert destination["HECEndpoint"] == "https://splunk.example.com:8088"
+        assert destination["HECEndpointType"] == "Raw"
+        assert destination["HECAcknowledgmentTimeoutInSeconds"] == 180
+        assert destination["S3BackupMode"] == "FailedEventsOnly"
+        assert destination["S3DestinationDescription"]["BucketARN"] == bucket_arn
+
+        updates = {
+            "spec": {
+                "splunkDestinationConfiguration": {
+                    "hecEndpointType": "Event",
+                    "hecAcknowledgmentTimeoutInSeconds": 240,
+                },
+            }
+        }
+
+        synced_at = condition.get_synced_last_transition_time(ref)
+        k8s.patch_custom_resource(ref, updates)
+
+        assert k8s.wait_on_condition_after(
+            ref, condition.CONDITION_TYPE_RESOURCE_SYNCED, "True",
+            last_transition_after=synced_at,
+            wait_periods=RESYNC_WAIT_PERIODS, period_length=RESYNC_WAIT_PERIOD_LENGTH,
+        )
+        condition.assert_synced(ref)
+
         cr = k8s.get_resource(ref)
         assert cr["status"]["deliveryStreamStatus"] == "ACTIVE"
-        assert cr["spec"]["splunkDestinationConfiguration"]["hECEndpointType"] == "Event"
+        assert cr["spec"]["splunkDestinationConfiguration"]["hecEndpointType"] == "Event"
 
         delivery_stream = firehose_client.describe_delivery_stream(DeliveryStreamName=ds_name)
         destination = delivery_stream["DeliveryStreamDescription"]["Destinations"][0]["SplunkDestinationDescription"]
